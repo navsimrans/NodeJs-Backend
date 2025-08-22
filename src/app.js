@@ -13,7 +13,7 @@ import errorHandler from './middlewares/error.js';
 dotenv.config();
 const app = express();
 
-// Security & perf
+// Security & performance
 app.use(helmet());
 app.use(cors());
 app.use(compression());
@@ -36,10 +36,10 @@ app.get('/api/v1/health', (req, res) =>
   res.status(200).json({ status: 'ok', uptime: process.uptime() }),
 );
 
-// Routes
+// Mount main router
 app.use('/api/v1', router);
 
-// 404 + error
+// 404 + error handling (must be last)
 app.use(notFound);
 app.use(errorHandler);
 

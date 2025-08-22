@@ -1,8 +1,10 @@
 import { Router } from 'express';
-import usersRouter from './users.routes.js';
 
 const router = Router();
 
-router.use('/users', usersRouter);
+// temporary demo route so router isn't empty
+router.get('/', (req, res) => {
+  res.json({ message: 'Welcome to API v1' });
+});
 
 export default router;
