@@ -4,6 +4,9 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import compression from 'compression';
 import rateLimit from 'express-rate-limit';
+import swaggerUi from 'swagger-ui-express';
+import { swaggerSpec } from './docs/swagger.js';
+
 
 import router from './routes/index.js';
 import notFound from './middlewares/notFound.js';
@@ -36,6 +39,8 @@ app.get('/api/v1/health', (req, res) =>
 
 // Mount main router
 app.use('/api/v1', router);
+app.use('/api/v1/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.get('/api/v1/openapi.json', (req, res) => res.json(swaggerSpec));
 
 // 404 + error handling (must be last)
 app.use(notFound);
